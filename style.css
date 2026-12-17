@@ -1,0 +1,141 @@
+/* Ceviche Creative: HTML + CSS only, no text, no external files.
+   Every element is positioned in % of the page "stage", so the layout scales like your Figma frame.
+   Remove class="debug" from <body> in each page when your real assets are in. */
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background-repeat:repeat;background-size:420px auto}
+body.home{background-color:#b7bd93;background-image:url(assets/bg-home.jpg)}
+body.about{background-color:#111;background-image:url(assets/bg-about.jpg)}
+body.contact{background-color:#1b1b1b;background-image:url(assets/bg-contact.jpg);background-size:cover}
+body.plain{background-color:#b7bd93;background-image:url(assets/bg-home.jpg)}
+.stage{position:relative;width:100%;max-width:1400px;margin:0 auto;overflow:hidden}
+.home .stage{aspect-ratio:1234/882}
+.about .stage{aspect-ratio:1018/726}
+.contact .stage{aspect-ratio:858/610}
+.i{position:absolute;left:var(--l);top:var(--t);width:var(--w);aspect-ratio:var(--ar);display:block}
+.i img{width:100%;height:100%;object-fit:contain;display:block}
+a.i{transition:transform .15s}
+a.i:hover{transform:rotate(-2deg) scale(1.04)}
+a.i:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.nav a{--w:16%;--ar:2.5}
+.nav a.nav-home{--w:11.5%;--ar:1.78}
+.nav a:nth-child(1){--l:3%}.nav a:nth-child(2){--l:23.6%}.nav a:nth-child(3){--l:44.2%}.nav a:nth-child(4){--l:60.3%}.nav a:nth-child(5){--l:80.9%}
+.home .nav{--t:5.7%}.about .nav{--t:6.2%}.contact .nav{--t:4.9%}
+.nav a{--t:var(--nt)}
+.home .nav a{--nt:5.7%}.about .nav a{--nt:6.2%}.contact .nav a{--nt:4.9%}
+/* layout hints visible only while assets are missing */
+.debug .i{background:rgba(255,255,255,.3);outline:2px dashed rgba(0,0,0,.45);font:12px/1.2 sans-serif;color:#000;overflow:hidden}
+.debug .i img{font-size:11px}
+/* simple gallery pages */
+.gallery{max-width:1100px;margin:0 auto;padding:2vw 5vw 5vw;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2rem}
+.gallery .g{aspect-ratio:4/3;background:rgba(255,255,255,.3);outline:2px dashed rgba(0,0,0,.4)}
+.gallery .g img{width:100%;height:100%;object-fit:cover;display:block}
+
+.plain .nav a{--nt:2vw}
+.plain .navwrap{position:relative;max-width:1400px;margin:0 auto}
+@media(prefers-reduced-motion:reduce){a.i{transition:none}}
+body.diary{background-color:#b7bd93;background-image:url(assets/bg-diary.jpg)}
+body.projects{background-color:#b7bd93;background-image:url(assets/bg-projects.jpg)}
+/* projects gallery: 3 per row, scrolls down, left to right then next row */
+.gallery{grid-template-columns:repeat(3,1fr)}
+a.g{display:block}
+a.g:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-width:600px){.gallery{grid-template-columns:repeat(2,1fr)}}
+/* project sub-pages: all share this layout + background */
+body.project{background-color:#b7bd93;background-image:url(assets/bg-projects.jpg)}
+.detail{max-width:1100px;margin:0 auto;padding:2vw 5vw 6vw;display:grid;grid-template-columns:3fr 2fr;gap:2.5rem;align-items:start}
+.detail img{width:100%;height:auto;display:block;min-height:120px}
+@media(max-width:700px){.detail{grid-template-columns:1fr}}
+/* YouTube button under each description */
+.side{display:flex;flex-direction:column;align-items:flex-start;gap:1.2rem}
+.yt{display:block;width:40%;min-width:110px}
+.yt img{min-height:40px}
+.yt:focus-visible{outline:3px solid #fff;outline-offset:4px}
+
+/* contact page: whole scene fits the screen, no scrolling */
+.contact .stage{width:min(100%,calc(100vh*858/610));width:min(100%,calc(100dvh*858/610))}
+/* projects page: no dotted placeholder outlines (diary keeps them until assets are in) */
+.projects .gallery .g:not(:focus-visible),.diary .gallery .g:not(:focus-visible){outline:none}
+.projects .gallery .g,.diary .gallery .g{background:none}
+
+/* nav bar: identical size and position on every page */
+body{position:relative}
+.nav{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(100%,1400px);z-index:5}
+.nav a.i{--t:0%;margin-top:3.5%}
+
+/* diary entry pages: same layout as project pages, diary background */
+body.diary-entry{background-color:#b7bd93;background-image:url(assets/bg-diary.jpg)}
+
+/* home button in the nav uses the logo; centered in the same slot as before */
+.nav a.i.nav-home,.nav span.i.nav-home{--w:17%;--ar:2.88}
+
+/* nav: five equal slots, evenly spaced and centered the same on every page */
+.nav{display:flex;justify-content:space-evenly;align-items:center}
+.nav a.i,.nav span.i{position:relative;left:auto;top:auto;flex:none;margin-top:3.5%}
+.nav span.i{visibility:hidden}
+
+/* contact page: a barely-there pulse on the three clickable bubbles */
+@keyframes nudge{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.contact .stage a.i{animation:nudge 1.4s ease-in-out infinite}
+.contact .stage a.i[href^="mailto"]{animation-delay:.25s}
+.contact .stage a.i[href*="linkedin"]{animation-delay:.5s}
+.contact .stage a.i:hover,.contact .stage a.i:focus-visible{animation:none}
+@media(prefers-reduced-motion:reduce){.contact .stage a.i{animation:none}}
+
+/* diary: closed cover -> open entries list. All text sits in boxes inside the book image. */
+body.diary-home,body.diary-open{background-color:#b7bd93;background-image:url(assets/bg-diary.jpg)}
+.diary-home .stage{aspect-ratio:1168/839;overflow:visible}
+.diary-open .stage{aspect-ratio:1388/988;overflow:visible}
+.book{position:absolute;container-type:inline-size;font-family:ui-monospace,"Courier New",Courier,monospace;color:#4a2c8f}
+.book img{display:block;width:100%;height:auto}
+.book.closed{left:36%;top:16%;width:28%}
+.book.open{left:21%;top:16%;width:58%}
+.book a{color:#4a2c8f}
+.book a:hover{color:#8a5fe0}
+.book a:focus-visible{outline:3px solid #4a2c8f;outline-offset:4px}
+/* closed diary: text box centered inside the sticker frame */
+.cbox{position:absolute;left:27%;top:35%;width:46%;height:28%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7em;text-align:center;font-size:3.3cqw}
+.cbox h1{margin:0;font-size:1.5em;line-height:1.4;letter-spacing:.06em;font-weight:700}
+.cbox a{font-weight:600;text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
+/* open diary: one text box per page */
+.pg{position:absolute;top:7%;width:41%;height:84%;display:flex;flex-direction:column;font-size:2cqw}
+.pgl{left:4.5%}.pgr{left:54.5%}
+.pg-head{flex:0 0 11%;display:flex;align-items:center;justify-content:center}
+.pg-head h1{margin:0;font-size:1em;font-weight:700;text-align:center;line-height:1.2}
+.dlist{margin:8% 0 0;padding-left:1.3em;list-style:disc;line-height:1.4}
+.dlist a{text-decoration:underline;text-underline-offset:.2em}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:3%}
+.grid img{width:100%;height:100%;object-fit:contain}
+.songs{flex:1;display:flex;flex-direction:column;gap:3%}
+.songs{gap:2%}
+/* Each player is drawn at its full size (333 x 152) and scaled with the diary, so it shrinks when the window does. 812px = the diary's widest size. */
+.song{position:relative;flex:none;height:18.72cqw}
+.songs iframe{position:absolute;left:0;top:0;width:333px;height:152px;border:0;border-radius:12px;transform-origin:0 0;transform:scale(tan(atan2(100cqw,812px)))}
+
+/* about page: polka dot size. Bigger number = bigger dots. */
+body.about{background-size:2250px auto}
+
+/* projects gallery: each thumbnail sits inside a TV frame. The whole TV is one clickable link. */
+.projects .gallery{--sl:.124;--st:.293;--sw:.761;--sh:.508;grid-template-columns:repeat(3,1fr);gap:1vw 0}
+.projects .gallery .g{position:relative;width:77%;justify-self:center;aspect-ratio:auto;background:none}
+.projects .gallery .g .tv{position:relative;display:block;width:100%;height:auto}
+.projects .gallery .g .shot{position:absolute;left:calc(var(--sl) * 100%);top:calc(var(--st) * 100%);width:calc(var(--sw) * 100%);height:calc(var(--sh) * 100%);object-fit:cover}
+/* if tv-frame.png is missing or slow to load, keep each TV's space so the thumbnail still shows */
+.projects .gallery .g{aspect-ratio:243/282}
+
+/* hover: the whole TV (frame, thumbnail and blurb) grows together, and a title blurb fades in over the screen */
+.projects .gallery .g{container-type:inline-size;transition:transform .2s ease}
+.projects .gallery a.g:hover,.projects .gallery a.g:focus-visible{transform:scale(1.07);z-index:3}
+.blurb{position:absolute;left:50%;top:calc((var(--st) + var(--sh) / 2) * 100%);transform:translate(-50%,-50%);max-width:64cqw;padding:3cqw 4cqw;background:#f3ecd2;color:#4a2c8f;font-family:ui-monospace,"Courier New",Courier,monospace;text-align:center;border-radius:1.5cqw;opacity:0;transition:opacity .2s ease;pointer-events:none}
+.blurb b{display:block;font-size:5cqw;line-height:1.25;font-weight:700}
+.blurb i{display:block;margin-top:1.2cqw;font-size:3.6cqw;font-style:normal;font-weight:600;letter-spacing:.06em}
+.projects .gallery a.g:hover .blurb,.projects .gallery a.g:focus-visible .blurb{opacity:1}
+@media(prefers-reduced-motion:reduce){.projects .gallery .g,.blurb{transition:none}.projects .gallery a.g:hover,.projects .gallery a.g:focus-visible{transform:none}}
+
+/* projects: "Film & TV" title cutout under the nav, overlapping the top of the first row of TVs */
+.ptitle{position:relative;z-index:2;width:28%;margin:-1.5% auto 0}
+.ptitle img{display:block;width:100%;height:auto}
+.projects .gallery{margin-top:-3.5%}
+
+/* contact: the hook is its own image, hung from the middle of the nav bar (under the home button). It does not move when the button is hovered.
+   top = how far down it starts, as a share of the nav bar's height (smaller number = higher). translateX(-53%) puts the hook's line (53% across the image) at the center. */
+.contact .nav .hook{position:absolute;left:50%;top:85%;width:calc(min(100vw,1400px,100vh * 1.4066) * 0.105);height:auto;max-width:none;transform:translateX(-53%);pointer-events:none}
